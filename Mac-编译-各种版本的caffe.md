@@ -55,12 +55,14 @@ BLAS := open
 BLAS_INCLUDE := $(shell brew --prefix openblas)/include
 BLAS_LIB := $(shell brew --prefix openblas)/lib
 5.更改python解释器路径
+```
 PYTHON_LIB := /usr/lib改为
 PYTHON_LIB := /usr/local/Cellar/python/2.7.9/Frameworks/Python.framework/Versions/2.7/lib/
 PYTHON_INCLUDE +=/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Headers \
     /usr/local/lib/python2.7/site-packages/numpy/core/include
 PYTHON_LIB =/usr/local/Cellar/python@2/2.7.16/Frameworks/Python.framework/Versions/2.7/lib/
-6.需要编译matlab版本的话
+```
+### 6.需要编译matlab版本的话
 MATLAB_DIR := /Applications/MATLAB_R2017b.app
 ### 7.如果遇到找不到copytrainedlayers 符号之类的，可能是系统中已经安装了某个版本的caffe，将其卸载就好
 ### 8.如果遇到找不到VecLib的错误，在cmake/Moudles/FindvecLib.cmake里更改PATHS路径
@@ -94,7 +96,7 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr/local/ -DPYTHON_LIBRARY=$(python3-config --pre
 PYTHON_LIBRARY:FILEPATH=/usr/local/Cellar/python@2/2.7.15_3/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib
 将matlab编译开关打开时
 FindMatlabMex.cmake中在2014b 前加入 2017b
-````
+```
 CMake Error at cmake/Utils.cmake:357 (message):
 Logic error. Need to update cmake script
 Call Stack (most recent call first):
@@ -108,6 +110,6 @@ matlab/CMakeLists.txt:38 (caffe_parse_linker_libs)
 ```
 附:
 matlab2017b 下载安装教程, 百度网盘:https://pan.baidu.com/s/1EvYmj1lIZkV0bPCI0ZQHdA 密码:yn3x
-参考
-[Mac10.13安装Caffe（众多坑解决版）](https://www.jianshu.com/p/0e5c4944f50c)
-[Caffe 安装错误记录及解决办法](https://gist.github.com/Coldmooon/1c81bfddb59a7a9e3c84)
+## 参考
+- [Mac10.13安装Caffe（众多坑解决版）](https://www.jianshu.com/p/0e5c4944f50c)
+- [Caffe 安装错误记录及解决办法](https://gist.github.com/Coldmooon/1c81bfddb59a7a9e3c84)
